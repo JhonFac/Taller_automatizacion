@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller SCADA - Sistema de Control y Monitoreo</title>
+  
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/arquitectura.css">
+  <link rel="stylesheet" href="css/pantalla-scada.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <h1 class="nav-title">
+        <i class="fas fa-industry"></i>
+        Taller SCADA - Sistema de Control y Monitoreo
+      </h1>
+      <ul class="nav-menu">
+        <li><a href="#arquitectura" class="nav-link">Arquitectura SCADA</a></li>
+        <li><a href="#simulador" class="nav-link">Simulador SCADA</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Section 1: Architecture SCADA -->
+  <section id="arquitectura" class="section arquitectura-section">
+    <div class="container">
+      <h2 class="section-title">
+        <i class="fas fa-sitemap"></i>
+        Arquitectura SCADA
+      </h2>
+      <p class="section-subtitle">Diagrama interactivo y didáctico - Haz clic en los componentes para ver detalles y manipular el sistema</p>
+      
+      <div class="diagram-container">
+        <div id="arquitecturaDiagram" class="arquitectura-diagram">
+          <!-- SVG Diagram will be inserted here by JavaScript -->
+        </div>
+        
+        <div class="diagram-legend">
+          <div class="legend-item">
+            <div class="legend-color nivel-campo"></div>
+            <span>Nivel de Campo</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color nivel-control"></div>
+            <span>Nivel de Control</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color nivel-supervision"></div>
+            <span>Nivel de Supervisión</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: SCADA Simulator -->
+  <section id="simulador" class="section simulador-section">
+    <div class="container">
+      <h2 class="section-title">
+        <i class="fas fa-tachometer-alt"></i>
+        Simulador SCADA
+      </h2>
+      <p class="section-subtitle">Pantalla de control y monitoreo en tiempo real</p>
+      
+      <div class="scada-container">
+        <!-- Tank Container -->
+        <div class="tanque-container">
+          <div class="tanque-wrapper">
+            <svg id="tanqueSVG" class="tanque-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+              <!-- Tank Base -->
+              <rect x="50" y="50" width="200" height="300" rx="10" fill="#2a2a3e" stroke="#0066cc" stroke-width="3"/>
+              <!-- Liquid Level (will be animated) -->
+              <rect id="nivelLiquido" x="55" y="55" width="190" height="0" rx="5" fill="url(#gradienteAgua)">
+                <animate attributeName="height" dur="0.5s" fill="freeze"/>
+              </rect>
+              <!-- Gradient Definition -->
+              <defs>
+                <linearGradient id="gradienteAgua" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:0.8" />
+                  <stop offset="100%" style="stop-color:#0066cc;stop-opacity:0.9" />
+                </linearGradient>
+              </defs>
+              <!-- Water Wave Effect -->
+              <path id="ondaAgua" d="M 55 300 Q 150 295 245 300" stroke="#6bb6ff" stroke-width="2" fill="none" opacity="0.6">
+                <animate attributeName="d" dur="2s" repeatCount="indefinite" values="M 55 300 Q 150 295 245 300; M 55 300 Q 150 305 245 300; M 55 300 Q 150 295 245 300"/>
+              </path>
+              <!-- Tank Top -->
+              <ellipse cx="150" cy="50" rx="100" ry="20" fill="#1a1a2e" stroke="#0066cc" stroke-width="2"/>
+              <!-- Level Indicator Lines -->
+              <line x1="260" y1="70" x2="270" y2="70" stroke="#00a86b" stroke-width="2"/>
+              <text x="275" y="75" fill="#00a86b" font-size="12" font-weight="bold">100%</text>
+              <line x1="260" y1="170" x2="270" y2="170" stroke="#ffd700" stroke-width="2"/>
+              <text x="275" y="175" fill="#ffd700" font-size="12" font-weight="bold">50%</text>
+              <line x1="260" y1="270" x2="270" y2="270" stroke="#ff6b6b" stroke-width="2"/>
+              <text x="275" y="275" fill="#ff6b6b" font-size="12" font-weight="bold">10%</text>
+            </svg>
+            
+            <div class="nivel-display">
+              <div class="nivel-valor" id="nivelValor">50%</div>
+              <div class="nivel-label">NIVEL</div>
+            </div>
+          </div>
+          
+          <!-- Slider para controlar nivel manualmente -->
+          <div class="nivel-slider-container">
+            <label class="slider-label">
+              <i class="fas fa-sliders-h"></i>
+              Control Manual de Nivel
+            </label>
+            <div class="slider-wrapper">
+              <input 
+                type="range" 
+                id="nivelSlider" 
+                class="nivel-slider" 
+                min="0" 
+                max="100" 
+                value="50" 
+                step="0.1"
+              />
+              <div class="slider-value-display">
+                <span id="sliderValue">50%</span>
+              </div>
+            </div>
+            <div class="slider-buttons">
+              <button class="slider-btn" id="btnSliderMin" title="Mínimo (0%)">
+                <i class="fas fa-arrow-down"></i> 0%
+              </button>
+              <button class="slider-btn" id="btnSlider25" title="25%">
+                25%
+              </button>
+              <button class="slider-btn" id="btnSlider50" title="50%">
+                50%
+              </button>
+              <button class="slider-btn" id="btnSlider75" title="75%">
+                75%
+              </button>
+              <button class="slider-btn" id="btnSliderMax" title="Máximo (100%)">
+                <i class="fas fa-arrow-up"></i> 100%
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="panel-control">
+          <div class="control-card">
+            <h3 class="control-title">Panel de Control</h3>
+            
+            <!-- Pump Control -->
+            <div class="control-group">
+              <label class="control-label">Bomba de Llenado</label>
+              <button id="btnBomba" class="btn-bomba btn-off">
+                <i class="fas fa-power-off"></i>
+                <span id="btnBombaText">ENCENDER</span>
+              </button>
+              <div class="bomba-indicator">
+                <div class="led-indicator" id="ledBomba">
+                  <span class="led-dot"></span>
+                  <span class="led-text" id="ledBombaText">BOMBA APAGADA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Variables Display -->
+            <div class="variables-display">
+              <div class="variable-item">
+                <span class="variable-label">Nivel:</span>
+                <span class="variable-value" id="varNivel">50%</span>
+              </div>
+              <div class="variable-item">
+                <span class="variable-label">Estado:</span>
+                <span class="variable-value" id="varEstado">APAGADA</span>
+              </div>
+              <div class="variable-item">
+                <span class="variable-label">Alarma:</span>
+                <span class="variable-value" id="varAlarma">NORMAL</span>
+              </div>
+            </div>
+
+            <!-- Alarm Reset Button -->
+            <button id="btnResetAlarma" class="btn-reset" style="display: none;">
+              <i class="fas fa-redo"></i>
+              RESET ALARMA
+            </button>
+          </div>
+        </div>
+
+        <!-- Alarm Bar -->
+        <div id="alarmaBar" class="alarma-bar" style="display: none;">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span>ALARMA: NIVEL CRÍTICO</span>
+        </div>
+
+        <!-- Trend Chart -->
+        <div class="grafico-container">
+          <div class="grafico-header">
+            <h3 class="grafico-title">
+              <i class="fas fa-chart-line"></i>
+              Gráfico de Tendencias - Nivel
+            </h3>
+          </div>
+          <canvas id="chartNivel"></canvas>
+        </div>
+
+        <!-- Events Log -->
+        <div class="eventos-container">
+          <div class="eventos-header">
+            <h3 class="eventos-title">
+              <i class="fas fa-list-alt"></i>
+              Registro de Eventos
+            </h3>
+            <button id="btnExportar" class="btn-exportar">
+              <i class="fas fa-download"></i>
+              Exportar
+            </button>
+          </div>
+          <div id="eventosList" class="eventos-list">
+            <!-- Events will be added dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Taller SCADA - Sistema Educativo de Automatización Industrial</p>
+    </div>
+  </footer>
+
+  <!-- External JavaScript Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+  
+  <!-- Custom JavaScript (versión sin módulos ES6 - funciona sin servidor) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
+

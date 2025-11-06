@@ -1,0 +1,300 @@
+/* ============================================
+   ARQUITECTURA SCADA - ESTILOS
+   ============================================ */
+
+.arquitectura-section {
+  background: linear-gradient(180deg, rgba(15, 15, 30, 0.9) 0%, rgba(26, 26, 46, 0.9) 100%);
+}
+
+.diagram-container {
+  background: rgba(26, 26, 46, 0.5);
+  border-radius: 20px;
+  padding: 3rem;
+  border: 2px solid rgba(0, 102, 204, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.diagram-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 102, 204, 0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.arquitectura-diagram {
+  position: relative;
+  min-height: 750px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  padding: 1rem;
+}
+
+/* SVG Styles */
+.arquitectura-diagram svg {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+}
+
+/* Component Styles */
+.component {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.component:hover {
+  filter: drop-shadow(0 0 20px rgba(0, 102, 204, 0.8));
+}
+
+.component rect {
+  transition: all 0.3s ease;
+}
+
+.component-text {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  fill: #fff;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.component-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  fill: #fff;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* Data Flow Arrows */
+.data-flow {
+  stroke: #0066cc;
+  stroke-width: 3;
+  fill: none;
+  marker-end: url(#arrowhead);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.data-flow.active {
+  opacity: 1;
+  stroke-width: 4;
+}
+
+.data-particle {
+  fill: #ffd700;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.8));
+}
+
+/* Level Indicators */
+.nivel-campo {
+  background: var(--danger);
+}
+
+.nivel-control {
+  background: var(--primary);
+}
+
+.nivel-supervision {
+  background: var(--secondary);
+}
+
+/* Protocol Labels */
+.protocol-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  fill: #ffd700;
+  text-anchor: middle;
+}
+
+/* Value Displays */
+.value-display {
+  pointer-events: none;
+}
+
+.value-display text {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  transition: fill 0.3s ease;
+}
+
+/* Tooltip */
+.component-tooltip {
+  position: absolute;
+  background: rgba(26, 26, 46, 0.95);
+  color: var(--light);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  max-width: 250px;
+  font-size: 0.9rem;
+}
+
+.component-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.component-tooltip h4 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.component-tooltip p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Info Panel */
+.component-info-panel {
+  position: fixed;
+  background: rgba(26, 26, 46, 0.98);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--primary);
+  border-radius: 15px;
+  padding: 0;
+  box-shadow: 0 8px 32px rgba(0, 102, 204, 0.4);
+  z-index: 2000;
+  max-width: 400px;
+  display: none;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.info-panel-header {
+  background: linear-gradient(135deg, var(--primary) 0%, #0080ff 100%);
+  padding: 1rem 1.5rem;
+  border-radius: 13px 13px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-panel-header h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.info-panel-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.info-panel-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.info-panel-content {
+  padding: 1.5rem;
+  color: var(--light);
+  line-height: 1.6;
+}
+
+.info-panel-content p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Legend */
+.diagram-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  z-index: 1;
+  position: relative;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(42, 42, 62, 0.7);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 102, 204, 0.3);
+  transition: all 0.3s ease;
+}
+
+.legend-item:hover {
+  background: rgba(42, 42, 62, 0.9);
+  border-color: rgba(0, 102, 204, 0.6);
+  transform: translateY(-2px);
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .diagram-container {
+    padding: 1.5rem;
+  }
+
+  .arquitectura-diagram {
+    min-height: 500px;
+  }
+
+  .diagram-legend {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .component-info-panel {
+    max-width: 90%;
+    left: 5% !important;
+    top: 10% !important;
+  }
+}
